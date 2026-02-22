@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fonctions Trigonométriques — Première</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+<style>
+:root {
+  --bg: #faf8f4;
+  --bg2: #f2ede4;
+  --bg3: #e8e0d0;
+  --ink: #1a1612;
+  --ink2: #5a5245;
+  --ink3: #9a8f82;
+  --red: #c0392b;
+  --blue: #1a5276;
+  --teal: #0e7c6e;
+  --gold: #b7860b;
+  --rose: #8e3a59;
+  --border: #d4c9b8;
+  --card: #ffffff;
+  --shadow: 0 2px 16px rgba(26,22,18,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.06;
+}
+.hero-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: rgba(14,124,110,0.08);
+  border: 1px solid rgba(14,124,110,0.2);
+  padding: 0.3rem 1.1rem;
+  border-radius: 2px;
+  margin-bottom: 1.8rem;
+  position: relative; z-index:1;
+  animation: fadeUp 0.7s ease both;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
+  position: relative; z-index:1;
+  animation: fadeUp 0.7s 0.08s ease both;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--red);
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--ink2);
+  max-width: 480px;
+  margin: 1.2rem auto 2.8rem;
+  font-weight: 300;
+  position: relative; z-index:1;
+  animation: fadeUp 0.7s 0.16s ease both;
+}
+.hero-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  position: relative; z-index:1;
+  animation: fadeUp 0.7s 0.24s ease both;
+}
+.hero-nav a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--ink2);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.38rem 0.9rem;
+  border-radius: 2px;
+  background: var(--card);
+  transition: all 0.18s;
+}
+.hero-nav a:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: rgba(14,124,110,0.04);
+}
+
+/* ── SECTIONS ── */
+section {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 5rem 1.8rem;
+  border-top: 1px solid var(--border);
+}
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 0.7rem;
+}
+.section-tag span { color: var(--teal); }
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 1.6rem;
+  line-height: 1.15;
+}
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  margin: 2rem 0 0.7rem;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  box-shadow: var(--shadow);
+}
+.card.red { border-left: 3px solid var(--red); }
+.card.blue { border-left: 3px solid var(--blue); }
+.card.teal { border-left: 3px solid var(--teal); }
+.card.gold { border-left: 3px solid var(--gold); }
+.card.rose { border-left: 3px solid var(--rose); }
+
+.formula-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1rem 1.5rem;
+  margin: 0.8rem 0;
+  text-align: center;
+  overflow-x: auto;
+  font-size: 1.05rem;
+}
+
+.proof-toggle {
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--rose);
+  border: 1px solid rgba(142,58,89,0.25);
+  background: rgba(142,58,89,0.04);
+  padding: 0.32rem 0.85rem;
+  border-radius: 2px;
+  margin-top: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.18s;
+}
+.proof-toggle:hover { background: rgba(142,58,89,0.09); }
+.proof-content {
+  display: none;
+  margin-top: 0.9rem;
+  padding: 1rem 1.2rem;
+  background: rgba(142,58,89,0.03);
+  border: 1px solid rgba(142,58,89,0.15);
+  border-radius: 3px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+.proof-content.open { display: block; animation: fadeIn 0.28s ease; }
+
+/* ── TOOLS ── */
+.tool-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin: 1.4rem 0;
+  box-shadow: var(--shadow);
+}
+.tool-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.tool-title::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--teal);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+label {
+  font-size: 0.86rem;
+  color: var(--ink2);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+input[type=range] {
+  width: 100%;
+  accent-color: var(--teal);
+  margin: 0.2rem 0;
+}
+.val-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  color: var(--teal);
+  font-weight: 500;
+}
+canvas {
+  width: 100%;
+  border-radius: 3px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: block;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ── TABLE ── */
+.val-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  margin: 1rem 0;
+}
+.val-table th, .val-table td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.8rem;
+  text-align: center;
+}
+.val-table th { background: var(--bg2); color: var(--ink2); font-weight: 500; }
+.val-table td { background: var(--card); }
+.val-table td.hi { color: var(--red); font-weight: 500; }
+.val-table td.hi2 { color: var(--blue); font-weight: 500; }
+
+/* ── QCM ── */
+.qcm-question-text {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg2);
+  border-radius: 3px;
+  border-left: 3px solid var(--teal);
+}
+.qcm-options { display: grid; gap: 0.45rem; }
+.qcm-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.9rem;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.18s;
+}
+.qcm-btn:hover { border-color: var(--teal); background: rgba(14,124,110,0.04); }
+.qcm-btn.correct { border-color: var(--teal); background: rgba(14,124,110,0.08); color: var(--teal); font-weight: 500; }
+.qcm-btn.wrong { border-color: var(--red); background: rgba(192,57,43,0.06); color: var(--red); }
+.qcm-feedback {
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 3px;
+}
+.qcm-feedback.ok { background: rgba(14,124,110,0.07); color: var(--teal); border: 1px solid rgba(14,124,110,0.2); }
+.qcm-feedback.ko { background: rgba(192,57,43,0.06); color: var(--red); border: 1px solid rgba(192,57,43,0.2); }
+.qcm-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.score-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--gold);
+  background: rgba(183,134,11,0.08);
+  border: 1px solid rgba(183,134,11,0.22);
+  padding: 0.28rem 0.75rem;
+  border-radius: 2px;
+}
+.timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.timer-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--ink2);
+  min-width: 52px;
+}
+.qcm-nav { display: flex; gap: 0.6rem; margin-top: 0.9rem; flex-wrap: wrap; align-items: center; }
+.btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 0.44rem 1.1rem;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: #0a6457; }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--ink2); }
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+.btn-icon { background: transparent; border: 1px solid var(--border); color: var(--ink2); padding: 0.44rem 0.7rem; }
+.btn-icon:hover { border-color: var(--blue); color: var(--blue); }
+.btn-icon.active { background: var(--bg2); border-color: var(--teal); color: var(--teal); }
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.2rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.18s;
+  display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
+  box-shadow: var(--shadow);
+}
+.contact-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+.contact-card .icon { font-size: 1.4rem; }
+.contact-card .label { font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; color: var(--ink3); }
+.contact-card .title { font-size: 0.88rem; font-weight: 500; }
+
+.footer-text {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--ink3);
+  padding: 2rem 1rem;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.highlight-cos { color: var(--blue); font-weight: 600; }
+.highlight-sin { color: var(--red); font-weight: 600; }
+
+/* ARCHIMEDE */
+.arch-output {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--teal);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.9rem;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 0.7rem;
+  line-height: 1.9;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <canvas class="hero-bg" id="heroBg"></canvas>
+  <div class="hero-badge">Première · Mathématiques · Trigonométrie</div>
+  <h1>Fonctions<br><em>trigonométriques</em></h1>
+  <p class="hero-sub">Cercle unité, cosinus, sinus, périodicité — programme officiel 2021.</p>
+  <nav class="hero-nav">
+    <a href="#cercle">01 Cercle trigonométrique</a>
+    <a href="#enroulement">02 Enroulement</a>
+    <a href="#cos-sin">03 Cosinus & Sinus</a>
+    <a href="#valeurs">04 Valeurs remarquables</a>
+    <a href="#fonctions">05 Fonctions cos & sin</a>
+    <a href="#parite">06 Parité & Périodicité</a>
+    <a href="#demos">07 Démonstrations</a>
+    <a href="#archimede">08 Algorithme d'Archimède</a>
+    <a href="#qcm">09 QCM</a>
+    <a href="#contact">10 Contact</a>
+  </nav>
+</div>
+
+<!-- 01 CERCLE TRIGONOMÉTRIQUE -->
+<section id="cercle">
+  <div class="section-tag"><span>01</span> — Cercle trigonométrique</div>
+  <h2>Le cercle trigonométrique</h2>
+
+  <div class="card teal">
+    <h3 style="margin-top:0;color:var(--teal)">Définition</h3>
+    <p>Le <strong>cercle trigonométrique</strong> est le cercle de centre \(O\) et de rayon \(1\), muni d'un sens de parcours : le sens <strong>direct</strong> (sens trigonométrique, sens inverse des aiguilles d'une montre).</p>
+    <div class="formula-box">Cercle d'équation \(x^2 + y^2 = 1\), orienté dans le sens direct.</div>
+  </div>
+
+  <h3>Radian — Mesure des angles</h3>
+  <p>La <strong>mesure en radian</strong> d'un angle est la longueur de l'arc correspondant sur le cercle trigonométrique.</p>
+  <div class="grid-2">
+    <div class="card blue">
+      <div class="formula-box" style="font-size:0.92rem;">\[\pi \text{ rad} = 180°\]</div>
+      <p style="font-size:0.86rem;color:var(--ink2)">Un demi-tour vaut \(\pi\) radians.</p>
+    </div>
+    <div class="card blue">
+      <div class="formula-box" style="font-size:0.92rem;">\[1° = \frac{\pi}{180} \text{ rad}\]</div>
+      <p style="font-size:0.86rem;color:var(--ink2)">Formule de conversion.</p>
+    </div>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Convertisseur degrés ↔ radians</div>
+    <div class="grid-2">
+      <div>
+        <label>Degrés (°) :</label>
+        <input type="range" id="degSlider" min="0" max="360" value="60" oninput="convertAngle('deg')">
+        <div style="margin-top:0.3rem"><span class="val-display" id="degVal">60</span> °</div>
+      </div>
+      <div>
+        <label>Radians :</label>
+        <input type="range" id="radSlider" min="0" max="628" value="105" oninput="convertAngle('rad')">
+        <div style="margin-top:0.3rem"><span class="val-display" id="radVal">π/3</span> rad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ENROULEMENT -->
+<section id="enroulement">
+  <div class="section-tag"><span>02</span> — Enroulement de la droite</div>
+  <h2>Enroulement sur le cercle</h2>
+
+  <div class="card gold">
+    <p>On associe à chaque réel \(x\) un point \(M\) du cercle trigonométrique en <strong>enroulant la droite des réels</strong> autour du cercle : on part du point \(A(1,0)\) et on parcourt un arc de longueur \(|x|\) dans le sens direct si \(x > 0\), indirect si \(x < 0\).</p>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Visualisation — Enroulement de la droite réelle</div>
+    <label>Valeur de \(x\) : <span class="val-display" id="enroulX">1.047</span> ≈ <span class="val-display" id="enroulFrac">π/3</span></label>
+    <input type="range" id="enroulSlider" min="-628" max="628" value="105" step="1" oninput="drawEnroul()">
+    <canvas id="enroulCanvas" height="340" style="margin-top:0.8rem;cursor:crosshair;"></canvas>
+    <p id="enroulInfo" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink3);margin-top:0.5rem;"></p>
+  </div>
+</section>
+
+<!-- 03 COSINUS & SINUS -->
+<section id="cos-sin">
+  <div class="section-tag"><span>03</span> — Cosinus & Sinus</div>
+  <h2>Cosinus et sinus d'un réel</h2>
+
+  <div class="card red">
+    <h3 style="margin-top:0;color:var(--red)">Définition</h3>
+    <p>Soit \(M\) le point du cercle trigonométrique associé au réel \(x\). On définit :</p>
+    <div class="formula-box">
+      \[\cos x = \text{abscisse de } M \qquad \sin x = \text{ordonnée de } M\]
+    </div>
+    <p>Donc \(M = (\cos x,\, \sin x)\).</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card blue">
+      <h3 style="margin-top:0;color:var(--blue)">Relation fondamentale</h3>
+      <div class="formula-box">\[\cos^2 x + \sin^2 x = 1\]</div>
+      <p style="font-size:0.86rem;color:var(--ink2)">Car \(M\) est sur le cercle de rayon 1.</p>
+    </div>
+    <div class="card teal">
+      <h3 style="margin-top:0;color:var(--teal)">Encadrement</h3>
+      <div class="formula-box">\[-1 \leq \cos x \leq 1\]</div>
+      <div class="formula-box">\[-1 \leq \sin x \leq 1\]</div>
+    </div>
+  </div>
+
+  <h3>Lien avec le triangle rectangle</h3>
+  <div class="card gold">
+    <p>Dans un triangle rectangle en \(B\), pour l'angle \(\hat{A}\) :</p>
+    <div class="formula-box">
+      \[\cos(\hat{A}) = \frac{\text{adj}}{\text{hyp}} = \frac{AB}{AC} \qquad \sin(\hat{A}) = \frac{\text{opp}}{\text{hyp}} = \frac{BC}{AC}\]
+    </div>
+    <p style="font-size:0.86rem;color:var(--ink2)">Ces définitions coïncident avec celles du cercle trigonométrique pour \(0 < x < \pi/2\).</p>
+  </div>
+</section>
+
+<!-- 04 VALEURS REMARQUABLES -->
+<section id="valeurs">
+  <div class="section-tag"><span>04</span> — Valeurs remarquables</div>
+  <h2>Valeurs remarquables</h2>
+
+  <table class="val-table">
+    <thead>
+      <tr>
+        <th>Angle (rad)</th>
+        <th>0</th>
+        <th>\(\dfrac{\pi}{6}\)</th>
+        <th>\(\dfrac{\pi}{4}\)</th>
+        <th>\(\dfrac{\pi}{3}\)</th>
+        <th>\(\dfrac{\pi}{2}\)</th>
+        <th>\(\pi\)</th>
+        <th>\(\dfrac{3\pi}{2}\)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Angle (°)</th>
+        <td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td><td>180°</td><td>270°</td>
+      </tr>
+      <tr>
+        <th class="highlight-cos">cos</th>
+        <td class="hi2">1</td>
+        <td class="hi2">\(\dfrac{\sqrt{3}}{2}\)</td>
+        <td class="hi2">\(\dfrac{\sqrt{2}}{2}\)</td>
+        <td class="hi2">\(\dfrac{1}{2}\)</td>
+        <td class="hi2">0</td>
+        <td class="hi2">−1</td>
+        <td class="hi2">0</td>
+      </tr>
+      <tr>
+        <th class="highlight-sin">sin</th>
+        <td class="hi">0</td>
+        <td class="hi">\(\dfrac{1}{2}\)</td>
+        <td class="hi">\(\dfrac{\sqrt{2}}{2}\)</td>
+        <td class="hi">\(\dfrac{\sqrt{3}}{2}\)</td>
+        <td class="hi">1</td>
+        <td class="hi">0</td>
+        <td class="hi">−1</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="tool-panel">
+    <div class="tool-title">Cercle trigonométrique interactif — Valeurs remarquables</div>
+    <canvas id="circleCanvas" height="400" style="cursor:pointer;"></canvas>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink3);margin-top:0.5rem;">Cliquez sur le cercle ou sur un angle pour l'explorer.</p>
+    <div id="circleInfo" style="margin-top:0.7rem;font-family:'JetBrains Mono',monospace;font-size:0.85rem;min-height:2rem;"></div>
+  </div>
+
+  <button class="proof-toggle" onclick="toggleProof('proof-pi4')">▶ Démonstration — \(\sin\!\left(\tfrac{\pi}{4}\right)\)</button>
+  <div class="proof-content" id="proof-pi4">
+    <p>On cherche le point \(M\) du cercle associé à \(x = \pi/4\), soit un quart de demi-cercle, à 45°. Par symétrie, \(M\) est sur la droite \(y = x\). Donc \(\cos(\pi/4) = \sin(\pi/4)\).</p>
+    <p>Or \(\cos^2(\pi/4) + \sin^2(\pi/4) = 1\), soit \(2\cos^2(\pi/4) = 1\), d'où \(\cos(\pi/4) = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}\).</p>
+    <p>Donc \(\sin\!\left(\dfrac{\pi}{4}\right) = \dfrac{\sqrt{2}}{2}\). <strong>\(\blacksquare\)</strong></p>
+  </div>
+
+  <button class="proof-toggle" onclick="toggleProof('proof-pi3')">▶ Démonstration — \(\cos\!\left(\tfrac{\pi}{3}\right)\) et \(\sin\!\left(\tfrac{\pi}{3}\right)\)</button>
+  <div class="proof-content" id="proof-pi3">
+    <p>Considérons les points \(A(1,0)\), \(M = (\cos(\pi/3), \sin(\pi/3))\) et \(M' = (\cos(-\pi/3), \sin(-\pi/3))\).</p>
+    <p>Le triangle \(OAM\) est isocèle car \(OA = OM = 1\). L'angle en \(O\) vaut \(\pi/3\). Donc le triangle est <strong>équilatéral</strong>, et \(AM = 1\).</p>
+    <p>\(AM^2 = (\cos(\pi/3)-1)^2 + \sin^2(\pi/3) = \cos^2(\pi/3) - 2\cos(\pi/3) + 1 + \sin^2(\pi/3) = 2 - 2\cos(\pi/3) = 1\)</p>
+    <p>Donc \(\cos(\pi/3) = \dfrac{1}{2}\).</p>
+    <p>Puis \(\sin(\pi/3) = \sqrt{1 - 1/4} = \dfrac{\sqrt{3}}{2}\) (positif car \(\pi/3 \in ]0,\pi[\)). <strong>\(\blacksquare\)</strong></p>
+  </div>
+</section>
+
+<!-- 05 FONCTIONS -->
+<section id="fonctions">
+  <div class="section-tag"><span>05</span> — Fonctions cosinus et sinus</div>
+  <h2>Courbes représentatives</h2>
+
+  <div class="tool-panel">
+    <div class="tool-title">Graphes de cos et sin — Lien avec le cercle</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.8rem;">
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;">
+        <input type="checkbox" id="showCos" checked onchange="drawFunctions()">
+        <span class="highlight-cos">● cos(x)</span>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;">
+        <input type="checkbox" id="showSin" checked onchange="drawFunctions()">
+        <span class="highlight-sin">● sin(x)</span>
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;">
+        <input type="checkbox" id="showGrid" checked onchange="drawFunctions()">
+        <span style="color:var(--ink3)">● Grille</span>
+      </label>
+    </div>
+    <label>Angle animé \(t\) : <span class="val-display" id="funcTVal">0.00</span> rad</label>
+    <input type="range" id="funcTSlider" min="0" max="628" value="0" step="2" oninput="drawFunctions()">
+    <canvas id="funcCanvas" height="320" style="margin-top:0.8rem;cursor:crosshair;"></canvas>
+    <div id="funcInfo" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink3);margin-top:0.4rem;height:1.2em;"></div>
+  </div>
+</section>
+
+<!-- 06 PARITÉ & PÉRIODICITÉ -->
+<section id="parite">
+  <div class="section-tag"><span>06</span> — Parité & Périodicité</div>
+  <h2>Parité et périodicité</h2>
+
+  <div class="grid-2">
+    <div class="card blue">
+      <h3 style="margin-top:0;color:var(--blue)">Parité</h3>
+      <div class="formula-box" style="font-size:0.9rem;">
+        \[\cos(-x) = \cos(x)\]
+        <div style="margin-top:0.4rem;font-size:0.8rem;color:var(--ink2)">cos est une fonction <strong>paire</strong></div>
+      </div>
+      <div class="formula-box" style="font-size:0.9rem;">
+        \[\sin(-x) = -\sin(x)\]
+        <div style="margin-top:0.4rem;font-size:0.8rem;color:var(--ink2)">sin est une fonction <strong>impaire</strong></div>
+      </div>
+    </div>
+    <div class="card red">
+      <h3 style="margin-top:0;color:var(--red)">Périodicité</h3>
+      <div class="formula-box" style="font-size:0.9rem;">
+        \[\cos(x + 2\pi) = \cos(x)\]
+        \[\sin(x + 2\pi) = \sin(x)\]
+      </div>
+      <p style="font-size:0.86rem;color:var(--ink2)">cos et sin sont <strong>\(2\pi\)-périodiques</strong>.</p>
+    </div>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Visualisation — Parité et symétries</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.8rem;">
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;">
+        <input type="radio" name="parMode" value="parite" checked onchange="drawParite()"> Parité (symétrie y)
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;">
+        <input type="radio" name="parMode" value="periode" onchange="drawParite()"> Périodicité (translation)
+      </label>
+    </div>
+    <label>Valeur de \(x\) : <span class="val-display" id="parXVal">1.00</span> rad</label>
+    <input type="range" id="parXSlider" min="-300" max="300" value="100" step="1" oninput="drawParite()">
+    <canvas id="pariteCanvas" height="300" style="margin-top:0.8rem;"></canvas>
+    <div id="pariteInfo" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--ink3);margin-top:0.4rem;"></div>
+  </div>
+
+  <div class="card teal" style="margin-top:1rem;">
+    <h3 style="margin-top:0;color:var(--teal)">Autres formules utiles</h3>
+    <div class="grid-2">
+      <div class="formula-box" style="font-size:0.88rem;">\[\cos(x+\pi) = -\cos x\]<br>\[\sin(x+\pi) = -\sin x\]</div>
+      <div class="formula-box" style="font-size:0.88rem;">\[\cos\!\left(\frac{\pi}{2}-x\right) = \sin x\]<br>\[\sin\!\left(\frac{\pi}{2}-x\right) = \cos x\]</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DÉMONSTRATIONS -->
+<section id="demos">
+  <div class="section-tag"><span>07</span> — Démonstrations</div>
+  <h2>Démonstrations au programme</h2>
+
+  <div class="card rose">
+    <h3 style="margin-top:0;color:var(--rose)">Calcul de \(\sin\!\left(\dfrac{\pi}{4}\right)\)</h3>
+    <p>Déjà détaillé dans la section 04 (valeurs remarquables). Résumé :</p>
+    <div class="formula-box">\[\sin\!\left(\frac{\pi}{4}\right) = \cos\!\left(\frac{\pi}{4}\right) = \frac{\sqrt{2}}{2} \approx 0{,}707\]</div>
+    <button class="proof-toggle" onclick="toggleProof('proof-p4b')">▶ Revoir la démonstration</button>
+    <div class="proof-content" id="proof-p4b">
+      <p>Le point \(M\) associé à \(\pi/4\) est à 45°, sur la droite \(y=x\) (symétrie par rapport à la diagonale).</p>
+      <p>\(\cos^2(\pi/4)+\sin^2(\pi/4)=1\) et \(\cos(\pi/4)=\sin(\pi/4)\) donnent \(2c^2=1\), soit \(c=\dfrac{\sqrt{2}}{2}\). \(\blacksquare\)</p>
+    </div>
+  </div>
+
+  <div class="card rose">
+    <h3 style="margin-top:0;color:var(--rose)">Calcul de \(\cos\!\left(\dfrac{\pi}{3}\right)\) et \(\sin\!\left(\dfrac{\pi}{3}\right)\)</h3>
+    <div class="formula-box">
+      \[\cos\!\left(\frac{\pi}{3}\right) = \frac{1}{2} \qquad \sin\!\left(\frac{\pi}{3}\right) = \frac{\sqrt{3}}{2} \approx 0{,}866\]
+    </div>
+    <button class="proof-toggle" onclick="toggleProof('proof-p3b')">▶ Revoir la démonstration</button>
+    <div class="proof-content" id="proof-p3b">
+      <p>Le triangle \(OAM\) avec \(A(1,0)\) et \(M=(\cos(\pi/3),\sin(\pi/3))\) est isocèle de côtés \(OA=OM=1\) et d'angle \(\widehat{AOM}=\pi/3\).</p>
+      <p>Comme deux angles valent \(\pi/3\), le troisième aussi : c'est un triangle <strong>équilatéral</strong>, donc \(AM=1\).</p>
+      <p>\(AM^2 = 2 - 2\cos(\pi/3) = 1 \Rightarrow \cos(\pi/3) = \tfrac{1}{2}\).</p>
+      <p>Puis \(\sin(\pi/3) = \sqrt{1-\tfrac{1}{4}} = \dfrac{\sqrt{3}}{2}\). \(\blacksquare\)</p>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <h3 style="margin-top:0;color:var(--blue)">Symétries sur le cercle — Angles associés</h3>
+    <div class="formula-box" style="font-size:0.9rem;text-align:left;">
+      \(\cos(\pi - x) = -\cos x \quad\) et \(\quad \sin(\pi-x) = \sin x\)<br>
+      \(\cos(\pi + x) = -\cos x \quad\) et \(\quad \sin(\pi+x) = -\sin x\)<br>
+      \(\cos(2\pi - x) = \cos x \quad\) et \(\quad \sin(2\pi-x) = -\sin x\)
+    </div>
+    <button class="proof-toggle" onclick="toggleProof('proof-sym')">▶ Voir la démonstration géométrique</button>
+    <div class="proof-content" id="proof-sym">
+      <p><strong>\(\pi - x\) :</strong> le point \(M'\) associé à \(\pi-x\) est le symétrique de \(M\) par rapport à l'axe des ordonnées. Donc même ordonnée (sin identique), abscisse opposée (cos opposé).</p>
+      <p><strong>\(-x\) :</strong> le point associé à \(-x\) est le symétrique de \(M\) par rapport à l'axe des abscisses. Même abscisse (cos pair), ordonnée opposée (sin impair). \(\blacksquare\)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 ARCHIMÈDE -->
+<section id="archimede">
+  <div class="section-tag"><span>08</span> — Algorithme</div>
+  <h2>Approximation de \(\pi\) par la méthode d'Archimède</h2>
+
+  <div class="card gold">
+    <h3 style="margin-top:0;color:var(--gold)">Principe</h3>
+    <p>On encadre le périmètre du cercle entre le périmètre d'un polygone <strong>inscrit</strong> et celui d'un polygone <strong>circonscrit</strong>, tous deux à \(n\) côtés. Quand \(n \to +\infty\), les deux tendent vers \(2\pi\).</p>
+    <div class="formula-box">
+      \[P_{\text{inscrit}}(n) = 2n\sin\!\left(\frac{\pi}{n}\right) \leq 2\pi \leq 2n\tan\!\left(\frac{\pi}{n}\right) = P_{\text{circonscrit}}(n)\]
+    </div>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-title">Simulation — Polygones d'Archimède</div>
+    <label>Nombre de côtés \(n\) : <span class="val-display" id="archNVal">6</span></label>
+    <input type="range" id="archNSlider" min="3" max="100" value="6" step="1" oninput="runArchimede()">
+    <canvas id="archCanvas" height="320" style="margin-top:0.8rem;"></canvas>
+    <div class="arch-output" id="archOutput"></div>
+  </div>
+</section>
+
+<!-- 09 QCM -->
+<section id="qcm">
+  <div class="section-tag"><span>09</span> — S'entraîner</div>
+  <h2>QCM interactif</h2>
+
+  <div class="tool-panel">
+    <div class="qcm-controls">
+      <span class="score-badge" id="qcmScore">Score : 0 / 0</span>
+      <div class="timer-wrap">
+        <span class="timer-display" id="qcmTimer">00:00</span>
+        <button class="btn btn-icon" id="btnPause" title="Pause/Reprendre" onclick="togglePause()">⏸</button>
+        <button class="btn btn-icon" id="btnHideTimer" title="Masquer/Afficher le chrono" onclick="toggleTimerVisibility()">👁</button>
+      </div>
+    </div>
+    <div class="qcm-question-text" id="qcmQuestion">Chargement…</div>
+    <div class="qcm-options" id="qcmOptions"></div>
+    <div id="qcmFeedback"></div>
+    <div class="qcm-nav">
+      <button class="btn btn-primary" id="qcmNext" onclick="nextQcm()" style="display:none">Question suivante →</button>
+      <button class="btn btn-ghost" onclick="resetQcm()">↻ Nouveau QCM</button>
+    </div>
+  </div>
+</section>
+
+<!-- 10 CONTACT -->
+<section id="contact">
+  <div class="section-tag"><span>10</span> — Contact & Ressources</div>
+  <h2>Prendre rendez-vous</h2>
+  <div class="contact-grid">
+    <a class="contact-card" href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank">
+      <div class="icon">📋</div>
+      <div class="label">Formulaire</div>
+      <div class="title">Google Forms</div>
+    </a>
+    <a class="contact-card" href="https://calendly.com/didaskalosmanthanon/30min" target="_blank">
+      <div class="icon">🎓</div>
+      <div class="label">Élèves — 30 min</div>
+      <div class="title">Calendly</div>
+    </a>
+    <a class="contact-card" href="https://calendly.com/didaskalosmanthanon/appel-pro-formation-ou-collaboration-45-min" target="_blank">
+      <div class="icon">👨‍🏫</div>
+      <div class="label">Profs & formateurs — 45 min</div>
+      <div class="title">Calendly</div>
+    </a>
+    <a class="contact-card" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank">
+      <div class="icon">👨‍👩‍👧</div>
+      <div class="label">Parents — 15 min</div>
+      <div class="title">Calendly</div>
+    </a>
+  </div>
+</section>
+
+<div class="footer-text">
+  Fonctions trigonométriques · Première · Programme officiel 2021 · Éduscol
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// HERO BG — cercle animé
+// ═══════════════════════════════════════════════
+(function(){
+  const c = document.getElementById('heroBg');
+  const ctx = c.getContext('2d');
+  let W, H, t=0;
+  function resize(){ W=c.width=c.offsetWidth; H=c.height=c.offsetHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2, cy=H/2, r=Math.min(W,H)*0.38;
+    // cercle
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.strokeStyle='#0e7c6e'; ctx.lineWidth=1.5; ctx.stroke();
+    // axes
+    ctx.strokeStyle='#1a5276'; ctx.lineWidth=0.8;
+    ctx.beginPath(); ctx.moveTo(cx-r*1.2,cy); ctx.lineTo(cx+r*1.2,cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy-r*1.2); ctx.lineTo(cx,cy+r*1.2); ctx.stroke();
+    // point animé
+    const x=cx+r*Math.cos(t), y=cy-r*Math.sin(t);
+    ctx.strokeStyle='#c0392b'; ctx.lineWidth=1;
+    ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(x,cy); ctx.lineTo(x,y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,y); ctx.lineTo(x,y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle='#c0392b'; ctx.fill();
+    // arc
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,-t,t<0);
+    ctx.strokeStyle='#b7860b'; ctx.lineWidth=2; ctx.stroke();
+    t+=0.012;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ═══════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════
+function toggleProof(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  const btn=el.previousElementSibling;
+  btn.textContent=(el.classList.contains('open')?'▼ ':'▶ ')+btn.textContent.slice(2);
+  if(el.classList.contains('open')) MathJax.typesetPromise([el]);
+}
+
+function radToFrac(x){
+  const fracs=[
+    [0,'0'],[Math.PI/6,'π/6'],[Math.PI/4,'π/4'],[Math.PI/3,'π/3'],
+    [Math.PI/2,'π/2'],[2*Math.PI/3,'2π/3'],[3*Math.PI/4,'3π/4'],[5*Math.PI/6,'5π/6'],
+    [Math.PI,'π'],[7*Math.PI/6,'7π/6'],[5*Math.PI/4,'5π/4'],[4*Math.PI/3,'4π/3'],
+    [3*Math.PI/2,'3π/2'],[5*Math.PI/3,'5π/3'],[7*Math.PI/4,'7π/4'],[11*Math.PI/6,'11π/6'],
+    [2*Math.PI,'2π'],[-Math.PI/6,'-π/6'],[-Math.PI/4,'-π/4'],[-Math.PI/3,'-π/3'],
+    [-Math.PI/2,'-π/2'],[-Math.PI,'-π'],[-3*Math.PI/2,'-3π/2'],[-2*Math.PI,'-2π']
+  ];
+  const norm=((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  for(let [v,s] of fracs){ if(Math.abs(norm-v)<0.04) return s; if(Math.abs(x-v)<0.04) return s; }
+  return x.toFixed(3);
+}
+
+// ═══════════════════════════════════════════════
+// CONVERTISSEUR DEGRÉS ↔ RADIANS
+// ═══════════════════════════════════════════════
+function convertAngle(src){
+  if(src==='deg'){
+    const d=+document.getElementById('degSlider').value;
+    document.getElementById('degVal').textContent=d;
+    const r=d*Math.PI/180;
+    document.getElementById('radSlider').value=Math.round(r*100);
+    document.getElementById('radVal').textContent=radToFrac(r);
+  } else {
+    const rv=+document.getElementById('radSlider').value/100;
+    document.getElementById('radVal').textContent=radToFrac(rv);
+    const d=Math.round(rv*180/Math.PI);
+    document.getElementById('degSlider').value=d;
+    document.getElementById('degVal').textContent=d;
+  }
+}
+convertAngle('deg');
+
+// ═══════════════════════════════════════════════
+// ENROULEMENT
+// ═══════════════════════════════════════════════
+function drawEnroul(){
+  const xv=+document.getElementById('enroulSlider').value/100;
+  document.getElementById('enroulX').textContent=xv.toFixed(3);
+  document.getElementById('enroulFrac').textContent=radToFrac(xv);
+
+  const canvas=document.getElementById('enroulCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth, H=340;
+  canvas.width=W; canvas.height=H;
+
+  const cx=W/2, cy=H/2, r=Math.min(W,H)*0.36;
+  ctx.fillStyle='#faf8f4'; ctx.fillRect(0,0,W,H);
+
+  // Grid
+  ctx.strokeStyle='#e8e0d0'; ctx.lineWidth=0.7;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+
+  // Cercle
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle='#1a5276'; ctx.lineWidth=1.8; ctx.stroke();
+
+  // Point A(1,0)
+  ctx.beginPath(); ctx.arc(cx+r,cy,4,0,2*Math.PI);
+  ctx.fillStyle='#1a5276'; ctx.fill();
+  ctx.font="13px 'JetBrains Mono'"; ctx.fillStyle='#1a5276'; ctx.textAlign='left';
+  ctx.fillText('A(1,0)',cx+r+7,cy+5);
+
+  // Arc coloré
+  const angle=-xv; // canvas y-axis inverted
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,angle,xv<0);
+  ctx.strokeStyle='#b7860b'; ctx.lineWidth=3; ctx.stroke();
+
+  // Point M
+  const mx=cx+r*Math.cos(xv), my=cy-r*Math.sin(xv);
+  // projection cos
+  ctx.setLineDash([4,4]); ctx.strokeStyle='#1a5276'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(mx,cy); ctx.lineTo(mx,my); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,my); ctx.lineTo(mx,my); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // cos label
+  ctx.fillStyle='#1a5276'; ctx.textAlign='center'; ctx.font="12px 'JetBrains Mono'";
+  ctx.fillText('cos(x)',mx,(cx<mx?cy+16:cy-8));
+  // sin label
+  ctx.fillStyle='#c0392b'; ctx.textAlign='left';
+  ctx.fillText('sin(x)',cx+6,(my+cy)/2);
+
+  // M point
+  ctx.beginPath(); ctx.arc(mx,my,6,0,2*Math.PI);
+  ctx.fillStyle='#c0392b'; ctx.fill();
+  ctx.font="bold 13px 'JetBrains Mono'"; ctx.fillStyle='#c0392b'; ctx.textAlign='left';
+  ctx.fillText(`M`,mx+9,my-9);
+
+  document.getElementById('enroulInfo').textContent=
+    `cos(${xv.toFixed(3)}) ≈ ${Math.cos(xv).toFixed(5)}   sin(${xv.toFixed(3)}) ≈ ${Math.sin(xv).toFixed(5)}`;
+}
+window.addEventListener('load', drawEnroul);
+window.addEventListener('resize', drawEnroul);
+
+// ═══════════════════════════════════════════════
+// CERCLE INTERACTIF — VALEURS REMARQUABLES
+// ═══════════════════════════════════════════════
+let circleAngle=Math.PI/3;
+function drawCircle(angle){
+  const canvas=document.getElementById('circleCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth, H=400;
+  canvas.width=W; canvas.height=H;
+  const cx=W/2, cy=H/2, r=Math.min(W,H)*0.37;
+
+  ctx.fillStyle='#faf8f4'; ctx.fillRect(0,0,W,H);
+  // Axes
+  ctx.strokeStyle='#d4c9b8'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(20,cy); ctx.lineTo(W-20,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,15); ctx.lineTo(cx,H-15); ctx.stroke();
+  // labels axes
+  ctx.font="11px 'JetBrains Mono'"; ctx.fillStyle='#9a8f82'; ctx.textAlign='center';
+  ctx.fillText('0',cx+r+16,cy+4);
+  ctx.fillText('π',cx-r-12,cy+4);
+  ctx.fillText('π/2',cx,cy-r-8);
+  ctx.fillText('-π/2',cx,cy+r+14);
+
+  // Cercle
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle='#1a5276'; ctx.lineWidth=2; ctx.stroke();
+
+  // Points remarquables
+  const special=[0,Math.PI/6,Math.PI/4,Math.PI/3,Math.PI/2,2*Math.PI/3,3*Math.PI/4,5*Math.PI/6,
+                 Math.PI,7*Math.PI/6,5*Math.PI/4,4*Math.PI/3,3*Math.PI/2,5*Math.PI/3,7*Math.PI/4,11*Math.PI/6];
+  const labels=['0','π/6','π/4','π/3','π/2','2π/3','3π/4','5π/6','π','7π/6','5π/4','4π/3','3π/2','5π/3','7π/4','11π/6'];
+  special.forEach((a,i)=>{
+    const px=cx+r*Math.cos(a), py=cy-r*Math.sin(a);
+    ctx.beginPath(); ctx.arc(px,py,3.5,0,2*Math.PI);
+    ctx.fillStyle='#9a8f82'; ctx.fill();
+    // label
+    const lx=cx+(r+20)*Math.cos(a), ly=cy-(r+20)*Math.sin(a);
+    ctx.font="10px 'JetBrains Mono'"; ctx.fillStyle='#5a5245';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(labels[i],lx,ly);
+  });
+
+  // Arc courant
+  ctx.beginPath(); ctx.arc(cx,cy,r*0.25,0,-angle,angle<0);
+  ctx.strokeStyle='#b7860b'; ctx.lineWidth=2.5; ctx.stroke();
+
+  // Point M
+  const mx=cx+r*Math.cos(angle), my=cy-r*Math.sin(angle);
+  // projections
+  ctx.setLineDash([4,5]); ctx.lineWidth=1.2;
+  ctx.strokeStyle='#1a5276';
+  ctx.beginPath(); ctx.moveTo(mx,cy); ctx.lineTo(mx,my); ctx.stroke();
+  ctx.strokeStyle='#c0392b';
+  ctx.beginPath(); ctx.moveTo(cx,my); ctx.lineTo(mx,my); ctx.stroke();
+  ctx.setLineDash([]);
+  // cos bracket
+  ctx.strokeStyle='#1a5276'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(mx,cy); ctx.stroke();
+  // sin bracket
+  ctx.strokeStyle='#c0392b'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(mx,cy); ctx.lineTo(mx,my); ctx.stroke();
+  // M
+  ctx.beginPath(); ctx.arc(mx,my,7,0,2*Math.PI);
+  ctx.fillStyle='#c0392b'; ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font="bold 11px 'JetBrains Mono'"; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('M',mx,my);
+
+  // Info
+  const frac=radToFrac(angle);
+  document.getElementById('circleInfo').innerHTML=
+    `x = ${frac} rad = ${(angle*180/Math.PI).toFixed(1)}°&nbsp;&nbsp;|&nbsp;&nbsp;`+
+    `<span style="color:#1a5276">cos = ${Math.cos(angle).toFixed(4)}</span>&nbsp;&nbsp;`+
+    `<span style="color:#c0392b">sin = ${Math.sin(angle).toFixed(4)}</span>`;
+}
+window.addEventListener('load',()=>drawCircle(circleAngle));
+window.addEventListener('resize',()=>drawCircle(circleAngle));
+document.addEventListener('DOMContentLoaded',()=>{
+  const canvas=document.getElementById('circleCanvas');
+  canvas.addEventListener('click',(e)=>{
+    const rect=canvas.getBoundingClientRect();
+    const W=canvas.offsetWidth, H=canvas.offsetHeight;
+    const cx=W/2, cy=H/2;
+    const dx=e.clientX-rect.left-cx, dy=-(e.clientY-rect.top-cy);
+    circleAngle=Math.atan2(dy,dx);
+    drawCircle(circleAngle);
+  });
+});
+
+// ═══════════════════════════════════════════════
+// FONCTIONS cos et sin
+// ═══════════════════════════════════════════════
+function drawFunctions(){
+  const t=+document.getElementById('funcTSlider').value/100;
+  document.getElementById('funcTVal').textContent=t.toFixed(2);
+  const canvas=document.getElementById('funcCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth, H=320;
+  canvas.width=W; canvas.height=H;
+  const padL=45, padR=20, padT=20, padB=40;
+  const xMin=-2*Math.PI-0.5, xMax=2*Math.PI+0.5;
+  const yMin=-1.5, yMax=1.5;
+  function toX(v){ return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR); }
+  function toY(v){ return padT+(1-(v-yMin)/(yMax-yMin))*(H-padT-padB); }
+
+  ctx.fillStyle='#faf8f4'; ctx.fillRect(0,0,W,H);
+
+  // Grid
+  if(document.getElementById('showGrid').checked){
+    ctx.strokeStyle='#e8e0d0'; ctx.lineWidth=0.7;
+    [-2*Math.PI,-Math.PI,0,Math.PI,2*Math.PI].forEach(gx=>{
+      ctx.beginPath(); ctx.moveTo(toX(gx),padT); ctx.lineTo(toX(gx),H-padB); ctx.stroke();
+    });
+    [-1,-0.5,0,0.5,1].forEach(gy=>{
+      ctx.beginPath(); ctx.moveTo(padL,toY(gy)); ctx.lineTo(W-padR,toY(gy)); ctx.stroke();
+    });
+  }
+  // Axes
+  ctx.strokeStyle='#d4c9b8'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(padL,toY(0)); ctx.lineTo(W-padR,toY(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(toX(0),padT); ctx.lineTo(toX(0),H-padB); ctx.stroke();
+  // Labels
+  ctx.font="10px 'JetBrains Mono'"; ctx.fillStyle='#9a8f82'; ctx.textAlign='center';
+  [[-2*Math.PI,'-2π'],[-Math.PI,'-π'],[0,'0'],[Math.PI,'π'],[2*Math.PI,'2π']].forEach(([v,l])=>{
+    ctx.fillText(l,toX(v),H-padB+13);
+  });
+  ctx.textAlign='right';
+  [[1,'1'],[-1,'-1'],[0.5,'½'],[-0.5,'-½']].forEach(([v,l])=>{
+    ctx.fillText(l,padL-3,toY(v)+3);
+  });
+
+  function drawCurve(fn,color){
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=2.3;
+    let first=true;
+    for(let px=padL;px<=W-padR;px+=0.5){
+      const xv=xMin+(px-padL)/(W-padL-padR)*(xMax-xMin);
+      const yv=fn(xv);
+      first?ctx.moveTo(px,toY(yv)):ctx.lineTo(px,toY(yv)); first=false;
+    }
+    ctx.stroke();
+  }
+  if(document.getElementById('showCos').checked) drawCurve(x=>Math.cos(x),'#1a5276');
+  if(document.getElementById('showSin').checked) drawCurve(x=>Math.sin(x),'#c0392b');
+
+  // Point animé
+  const cosT=Math.cos(t), sinT=Math.sin(t);
+  if(document.getElementById('showCos').checked){
+    ctx.beginPath(); ctx.arc(toX(t),toY(cosT),6,0,2*Math.PI);
+    ctx.fillStyle='#1a5276'; ctx.fill();
+    ctx.setLineDash([3,4]); ctx.strokeStyle='#1a5276'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(toX(t),toY(cosT)); ctx.lineTo(toX(t),toY(0)); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  if(document.getElementById('showSin').checked){
+    ctx.beginPath(); ctx.arc(toX(t),toY(sinT),6,0,2*Math.PI);
+    ctx.fillStyle='#c0392b'; ctx.fill();
+    ctx.setLineDash([3,4]); ctx.strokeStyle='#c0392b'; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(toX(t),toY(sinT)); ctx.lineTo(toX(t),toY(0)); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Legend
+  ctx.font="12px 'JetBrains Mono'"; ctx.textAlign='left';
+  if(document.getElementById('showCos').checked){ ctx.fillStyle='#1a5276'; ctx.fillText('cos(x)',padL+5,padT+16); }
+  if(document.getElementById('showSin').checked){ ctx.fillStyle='#c0392b'; ctx.fillText('sin(x)',padL+5,padT+32); }
+
+  canvas.onmousemove=function(e){
+    const rect=canvas.getBoundingClientRect();
+    const px=e.clientX-rect.left;
+    const xv=xMin+(px-padL)/(W-padL-padR)*(xMax-xMin);
+    let info=`x = ${xv.toFixed(2)} rad`;
+    if(document.getElementById('showCos').checked) info+=`  |  cos = ${Math.cos(xv).toFixed(4)}`;
+    if(document.getElementById('showSin').checked) info+=`  |  sin = ${Math.sin(xv).toFixed(4)}`;
+    document.getElementById('funcInfo').textContent=info;
+  };
+}
+window.addEventListener('load', drawFunctions);
+window.addEventListener('resize', drawFunctions);
+
+// ═══════════════════════════════════════════════
+// PARITÉ & PÉRIODICITÉ
+// ═══════════════════════════════════════════════
+function drawParite(){
+  const xv=+document.getElementById('parXSlider').value/100;
+  document.getElementById('parXVal').textContent=xv.toFixed(2);
+  const mode=document.querySelector('input[name=parMode]:checked').value;
+  const canvas=document.getElementById('pariteCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth, H=300;
+  canvas.width=W; canvas.height=H;
+  const padL=45, padR=20, padT=20, padB=40;
+  const xMin=-2*Math.PI-0.3, xMax=2*Math.PI+0.3;
+  const yMin=-1.5, yMax=1.5;
+  function toX(v){ return padL+(v-xMin)/(xMax-xMin)*(W-padL-padR); }
+  function toY(v){ return padT+(1-(v-yMin)/(yMax-yMin))*(H-padT-padB); }
+
+  ctx.fillStyle='#faf8f4'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#e8e0d0'; ctx.lineWidth=0.7;
+  [-2*Math.PI,-Math.PI,0,Math.PI,2*Math.PI].forEach(gx=>{
+    ctx.beginPath(); ctx.moveTo(toX(gx),padT); ctx.lineTo(toX(gx),H-padB); ctx.stroke();
+  });
+  ctx.strokeStyle='#d4c9b8'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(padL,toY(0)); ctx.lineTo(W-padR,toY(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(toX(0),padT); ctx.lineTo(toX(0),H-padB); ctx.stroke();
+  // Labels
+  ctx.font="10px 'JetBrains Mono'"; ctx.fillStyle='#9a8f82'; ctx.textAlign='center';
+  [[-2*Math.PI,'-2π'],[-Math.PI,'-π'],[0,'0'],[Math.PI,'π'],[2*Math.PI,'2π']].forEach(([v,l])=>{
+    ctx.fillText(l,toX(v),H-padB+13);
+  });
+
+  // Courbe cos
+  ctx.beginPath(); ctx.strokeStyle='rgba(26,82,118,0.25)'; ctx.lineWidth=1.5;
+  let first=true;
+  for(let px=padL;px<=W-padR;px+=0.5){
+    const v=xMin+(px-padL)/(W-padL-padR)*(xMax-xMin);
+    first?ctx.moveTo(px,toY(Math.cos(v))):ctx.lineTo(px,toY(Math.cos(v))); first=false;
+  }
+  ctx.stroke();
+  // Courbe sin
+  ctx.beginPath(); ctx.strokeStyle='rgba(192,57,43,0.25)'; ctx.lineWidth=1.5; first=true;
+  for(let px=padL;px<=W-padR;px+=0.5){
+    const v=xMin+(px-padL)/(W-padL-padR)*(xMax-xMin);
+    first?ctx.moveTo(px,toY(Math.sin(v))):ctx.lineTo(px,toY(Math.sin(v))); first=false;
+  }
+  ctx.stroke();
+
+  if(mode==='parite'){
+    // cos(x) et cos(-x)
+    const cosX=Math.cos(xv), cosMX=Math.cos(-xv);
+    const sinX=Math.sin(xv), sinMX=Math.sin(-xv);
+    // Points sur le cercle: x et -x
+    [[xv,'#1a5276','cos(x)'],[-(xv),'#1a5276','cos(-x)=cos(x)']].forEach(([a,c,l])=>{
+      ctx.beginPath(); ctx.arc(toX(a),toY(Math.cos(a)),6,0,2*Math.PI);
+      ctx.fillStyle=c; ctx.fill();
+    });
+    [[xv,'#c0392b','sin(x)'],[-(xv),'#e67e22','sin(-x)=-sin(x)']].forEach(([a,c,l])=>{
+      ctx.beginPath(); ctx.arc(toX(a),toY(Math.sin(a)),6,0,2*Math.PI);
+      ctx.fillStyle=c; ctx.fill();
+    });
+    // Axe de symétrie
+    ctx.setLineDash([5,4]); ctx.strokeStyle='#b7860b'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(toX(0),padT); ctx.lineTo(toX(0),H-padB); ctx.stroke();
+    ctx.setLineDash([]);
+    document.getElementById('pariteInfo').textContent=
+      `cos(${xv.toFixed(2)}) = ${cosX.toFixed(4)},  cos(-${xv.toFixed(2)}) = ${cosMX.toFixed(4)}  [égaux — cos paire]  |  `+
+      `sin(${xv.toFixed(2)}) = ${sinX.toFixed(4)},  sin(-${xv.toFixed(2)}) = ${sinMX.toFixed(4)}  [opposés — sin impaire]`;
+  } else {
+    // x et x+2π
+    const x2=xv+2*Math.PI;
+    [[xv,'#1a5276'],[x2,'#0e7c6e']].forEach(([a,c])=>{
+      ctx.beginPath(); ctx.arc(toX(a),toY(Math.cos(a)),6,0,2*Math.PI);
+      ctx.fillStyle=c; ctx.fill();
+      ctx.beginPath(); ctx.arc(toX(a),toY(Math.sin(a)),6,0,2*Math.PI);
+      ctx.fillStyle=c==='#1a5276'?'#c0392b':'#b7860b'; ctx.fill();
+    });
+    ctx.setLineDash([5,4]); ctx.strokeStyle='#0e7c6e'; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(toX(x2),padT); ctx.lineTo(toX(x2),H-padB); ctx.stroke();
+    ctx.setLineDash([]);
+    document.getElementById('pariteInfo').textContent=
+      `cos(${xv.toFixed(2)}) = cos(${(xv+2*Math.PI).toFixed(2)}) = ${Math.cos(xv).toFixed(4)}  |  sin(${xv.toFixed(2)}) = sin(${(xv+2*Math.PI).toFixed(2)}) = ${Math.sin(xv).toFixed(4)}`;
+  }
+}
+window.addEventListener('load', drawParite);
+window.addEventListener('resize', drawParite);
+
+// ═══════════════════════════════════════════════
+// ARCHIMÈDE
+// ═══════════════════════════════════════════════
+function runArchimede(){
+  const n=+document.getElementById('archNSlider').value;
+  document.getElementById('archNVal').textContent=n;
+  const canvas=document.getElementById('archCanvas');
+  const ctx=canvas.getContext('2d');
+  const W=canvas.offsetWidth, H=320;
+  canvas.width=W; canvas.height=H;
+  const cx=W/2, cy=H/2, r=Math.min(W,H)*0.38;
+
+  ctx.fillStyle='#faf8f4'; ctx.fillRect(0,0,W,H);
+  // Cercle
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,2*Math.PI);
+  ctx.strokeStyle='#1a5276'; ctx.lineWidth=1.5; ctx.stroke();
+  ctx.fillStyle='rgba(26,82,118,0.04)'; ctx.fill();
+
+  // Polygone inscrit
+  ctx.beginPath();
+  for(let i=0;i<=n;i++){
+    const a=2*Math.PI*i/n - Math.PI/2;
+    const px=cx+r*Math.cos(a), py=cy+r*Math.sin(a);
+    i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.strokeStyle='#c0392b'; ctx.lineWidth=2;
+  ctx.fillStyle='rgba(192,57,43,0.07)'; ctx.fill();
+  ctx.stroke();
+
+  // Polygone circonscrit (rayon=r/cos(π/n))
+  const rc=r/Math.cos(Math.PI/n);
+  ctx.beginPath();
+  for(let i=0;i<=n;i++){
+    const a=2*Math.PI*i/n - Math.PI/2 + Math.PI/n;
+    const px=cx+rc*Math.cos(a), py=cy+rc*Math.sin(a);
+    i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.strokeStyle='#0e7c6e'; ctx.lineWidth=1.5;
+  ctx.fillStyle='rgba(14,124,110,0.04)'; ctx.fill();
+  ctx.stroke();
+
+  // Legend
+  ctx.font="11px 'JetBrains Mono'"; ctx.textAlign='left';
+  ctx.fillStyle='#c0392b'; ctx.fillText('— Polygone inscrit',10,18);
+  ctx.fillStyle='#0e7c6e'; ctx.fillText('— Polygone circonscrit',10,34);
+  ctx.fillStyle='#1a5276'; ctx.fillText('— Cercle (rayon=1)',10,50);
+
+  // Calcul
+  const Pinscrit=2*n*Math.sin(Math.PI/n);
+  const Pcirconscrit=2*n*Math.tan(Math.PI/n);
+  const piInf=Pinscrit/2, piSup=Pcirconscrit/2;
+
+  let out=`n = ${n} côtés\n`;
+  out+=`P_inscrit  = 2n·sin(π/n) = ${Pinscrit.toFixed(8)}\n`;
+  out+=`P_circonscrit = 2n·tan(π/n) = ${Pcirconscrit.toFixed(8)}\n`;
+  out+=`Encadrement : ${piInf.toFixed(8)} ≤ π ≤ ${piSup.toFixed(8)}\n`;
+  out+=`Valeur exacte : π = ${Math.PI.toFixed(8)}\n`;
+  out+=`Erreur inf : ${Math.abs(Math.PI-piInf).toFixed(8)}  |  Erreur sup : ${Math.abs(piSup-Math.PI).toFixed(8)}`;
+  document.getElementById('archOutput').textContent=out;
+}
+window.addEventListener('load', runArchimede);
+window.addEventListener('resize', runArchimede);
+
+// ═══════════════════════════════════════════════
+// QCM
+// ═══════════════════════════════════════════════
+const questions=[
+  { q:"Que vaut \\(\\cos(0)\\) ?", opts:["0","1","−1","\\(\\dfrac{1}{2}\\)"], ans:1, expl:"Le point associé à 0 est \\(A(1,0)\\), donc \\(\\cos(0)=1\\)." },
+  { q:"Que vaut \\(\\sin\\!\\left(\\dfrac{\\pi}{2}\\right)\\) ?", opts:["0","\\(\\dfrac{\\sqrt{2}}{2}\\)","1","\\(\\dfrac{\\sqrt{3}}{2}\\)"], ans:2, expl:"\\(\\pi/2\\) correspond au point \\((0,1)\\) du cercle, donc \\(\\sin(\\pi/2)=1\\)." },
+  { q:"La période de la fonction cosinus est :", opts:["\\(\\pi\\)","\\(2\\pi\\)","\\(\\dfrac{\\pi}{2}\\)","\\(4\\pi\\)"], ans:1, expl:"\\(\\cos(x+2\\pi)=\\cos(x)\\) pour tout \\(x\\)." },
+  { q:"La fonction sinus est :", opts:["Paire","Ni paire ni impaire","Impaire","Positive sur \\(\\mathbb{R}\\)"], ans:2, expl:"\\(\\sin(-x)=-\\sin(x)\\) : sin est impaire." },
+  { q:"Que vaut \\(\\cos\\!\\left(\\dfrac{\\pi}{3}\\right)\\) ?", opts:["\\(\\dfrac{\\sqrt{3}}{2}\\)","\\(\\dfrac{\\sqrt{2}}{2}\\)","\\(\\dfrac{1}{2}\\)","0"], ans:2, expl:"Par le triangle équilatéral, \\(\\cos(\\pi/3)=1/2\\)." },
+  { q:"Quelle relation est toujours vraie ?", opts:["\\(\\cos^2 x - \\sin^2 x = 1\\)","\\(\\cos^2 x + \\sin^2 x = 1\\)","\\(\\cos x = \\sin x\\)","\\(\\sin^2 x = 1\\)"], ans:1, expl:"Relation fondamentale : tout point du cercle unité vérifie \\(x^2+y^2=1\\)." },
+  { q:"Que vaut \\(\\sin\\!\\left(\\dfrac{\\pi}{4}\\right)\\) ?", opts:["\\(\\dfrac{1}{2}\\)","\\(\\dfrac{\\sqrt{3}}{2}\\)","\\(\\dfrac{\\sqrt{2}}{2}\\)","1"], ans:2, expl:"Par symétrie \\(y=x\\) à 45°, \\(\\sin(\\pi/4)=\\dfrac{\\sqrt{2}}{2}\\)." },
+  { q:"En radians, 90° vaut :", opts:["\\(\\dfrac{\\pi}{4}\\)","\\(\\pi\\)","\\(\\dfrac{\\pi}{3}\\)","\\(\\dfrac{\\pi}{2}\\)"], ans:3, expl:"\\(90 \\times \\dfrac{\\pi}{180} = \\dfrac{\\pi}{2}\\)." },
+  { q:"Que vaut \\(\\cos(\\pi)\\) ?", opts:["1","0","−1","\\(\\dfrac{1}{2}\\)"], ans:2, expl:"Le point associé à \\(\\pi\\) est \\((-1,0)\\), donc \\(\\cos(\\pi)=-1\\)." },
+  { q:"La longueur de l'arc correspondant à un angle de \\(\\pi/2\\) sur le cercle unité est :", opts:["\\(\\pi\\)","\\(\\dfrac{\\pi}{2}\\)","1","\\(\\dfrac{\\pi}{4}\\)"], ans:1, expl:"La longueur d'arc = rayon × angle = \\(1 \\times \\dfrac{\\pi}{2} = \\dfrac{\\pi}{2}\\)." },
+  { q:"La méthode d'Archimède encadre \\(\\pi\\) en utilisant :", opts:["Des spirales","Des polygones inscrit et circonscrit","La méthode d'Euler","Des fractions continues"], ans:1, expl:"Archimède encadre le cercle entre polygones inscrit et circonscrit à \\(n\\) côtés." },
+  { q:"Que vaut \\(\\cos\\!\\left(-\\dfrac{\\pi}{3}\\right)\\) ?", opts:["\\(-\\dfrac{1}{2}\\)","\\(\\dfrac{1}{2}\\)","\\(-\\dfrac{\\sqrt{3}}{2}\\)","\\(\\dfrac{\\sqrt{3}}{2}\\)"], ans:1, expl:"cos est paire : \\(\\cos(-\\pi/3)=\\cos(\\pi/3)=1/2\\)." },
+  { q:"Que vaut \\(\\sin(\\pi - x)\\) ?", opts:["\\(-\\sin x\\)","\\(\\cos x\\)","\\(\\sin x\\)","\\(-\\cos x\\)"], ans:2, expl:"Par symétrie par rapport à l'axe des ordonnées : \\(\\sin(\\pi-x)=\\sin x\\)." },
+  { q:"La fonction cosinus est :", opts:["Croissante sur \\([0,\\pi]\\)","Décroissante sur \\([0,\\pi]\\)","Constante","Impaire"], ans:1, expl:"cos est décroissante sur \\([0,\\pi]\\) car elle passe de 1 à −1." },
+];
+
+let qIdx=0, qOrder=[], qScore=0, qTotal=0, qAnswered=false;
+let qSeconds=0, qInterval=null, qPaused=false, qTimerVisible=true;
+
+function resetQcm(){
+  qOrder=[...Array(questions.length).keys()].sort(()=>Math.random()-0.5);
+  qIdx=0; qScore=0; qTotal=0; qAnswered=false; qPaused=false;
+  clearInterval(qInterval); qSeconds=0;
+  qInterval=setInterval(()=>{ if(!qPaused){ qSeconds++; updateTimer(); } },1000);
+  document.getElementById('btnPause').textContent='⏸';
+  updateTimer(); showQcm();
+}
+function updateTimer(){
+  const m=Math.floor(qSeconds/60), s=qSeconds%60;
+  const txt=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('qcmTimer').textContent=qTimerVisible?txt:'••:••';
+}
+function togglePause(){
+  qPaused=!qPaused;
+  document.getElementById('btnPause').textContent=qPaused?'▶':'⏸';
+  document.getElementById('btnPause').classList.toggle('active',qPaused);
+}
+function toggleTimerVisibility(){
+  qTimerVisible=!qTimerVisible;
+  document.getElementById('btnHideTimer').classList.toggle('active',!qTimerVisible);
+  updateTimer();
+}
+function showQcm(){
+  if(qIdx>=qOrder.length){ endQcm(); return; }
+  const q=questions[qOrder[qIdx]];
+  qAnswered=false;
+  document.getElementById('qcmQuestion').innerHTML=`<strong>Q${qIdx+1}/${qOrder.length}</strong>&nbsp; ${q.q}`;
+  const opts=document.getElementById('qcmOptions');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='qcm-btn'; btn.innerHTML=o;
+    btn.onclick=()=>answerQcm(i);
+    opts.appendChild(btn);
+  });
+  document.getElementById('qcmFeedback').innerHTML='';
+  document.getElementById('qcmNext').style.display='none';
+  MathJax.typesetPromise([document.getElementById('qcmQuestion'),opts]);
+}
+function answerQcm(choice){
+  if(qAnswered) return;
+  qAnswered=true; qTotal++;
+  const q=questions[qOrder[qIdx]];
+  document.querySelectorAll('.qcm-btn').forEach((b,i)=>{
+    if(i===q.ans) b.classList.add('correct');
+    else if(i===choice&&choice!==q.ans) b.classList.add('wrong');
+    b.onclick=null;
+  });
+  const ok=choice===q.ans;
+  if(ok) qScore++;
+  const fb=document.getElementById('qcmFeedback');
+  fb.className='qcm-feedback '+(ok?'ok':'ko');
+  fb.innerHTML=(ok?'✓ Correct ! ':'✗ Incorrect. ')+q.expl;
+  document.getElementById('qcmScore').textContent=`Score : ${qScore} / ${qTotal}`;
+  document.getElementById('qcmNext').style.display='inline-flex';
+  MathJax.typesetPromise([fb]);
+}
+function nextQcm(){
+  qIdx++;
+  if(qIdx>=qOrder.length){ endQcm(); return; }
+  showQcm();
+}
+function endQcm(){
+  clearInterval(qInterval);
+  const pct=Math.round(qScore/qTotal*100);
+  document.getElementById('qcmQuestion').innerHTML=`🎉 QCM terminé ! Score : <strong>${qScore}/${qTotal}</strong> (${pct}%)`;
+  document.getElementById('qcmOptions').innerHTML='';
+  document.getElementById('qcmFeedback').innerHTML='';
+  document.getElementById('qcmNext').style.display='none';
+}
+resetQcm();
+
+// ═══════════════════════════════════════════════
+// RESIZE ALL
+// ═══════════════════════════════════════════════
+window.addEventListener('resize',()=>{
+  drawEnroul(); drawCircle(circleAngle); drawFunctions(); drawParite(); runArchimede();
+});
+</script>
+</body>
+</html>
